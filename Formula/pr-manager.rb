@@ -39,9 +39,9 @@ class PrManager < Formula
       # Homebrew already cd'ed into the extracted tarball directory.
       install_files.call
     else
-      stage = Dir["pr-manager-*"].select do |p|
+      stage = Dir["pr-manager-*"].find do |p|
         File.directory?(p) && File.executable?(File.join(p, "pr-manager"))
-      end.first
+      end
       cd stage, &install_files
     end
   end
