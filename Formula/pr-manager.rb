@@ -36,7 +36,9 @@ class PrManager < Formula
       if OS.mac?
         # Bundle at keg root, symlinked into bin/ beside the binaries
         # (the notify lookup is relative to the resolved executable).
-        # A real directory in bin/ fails brew audit (non-executable).
+        # NOTE: `brew audit --strict` flags this symlink as a
+        # non-executable in bin/. Intentional — the bundle must sit
+        # beside the binary. Tap-only audit noise, installs fine.
         prefix.install "pr-manager-notify.app"
         (bin/"pr-manager-notify.app").make_symlink(prefix/"pr-manager-notify.app")
       end
