@@ -31,10 +31,18 @@ class PrManager < Formula
   end
 
   def install
-    stage = Dir["pr-manager-*"].select { |p| File.directory?(p) }.first
-    cd stage do
+    install_files = proc do
       bin.install "pr-manager", "pr-manager-daemon"
       bin.install "pr-manager-notify.app" if OS.mac?
+    end
+    if File.executable?("pr-manager")
+      # Homebrew already cd'ed into the extracted tarball directory.
+      install_files.call
+    else
+      stage = Dir["pr-manager-*"].select do |p|
+        File.directory?(p) && File.executable?(File.join(p, "pr-manager"))
+      end.first
+      cd stage, &install_files
     end
   end
 
