@@ -38,7 +38,7 @@ class PrManager < Formula
     end
   end
 
-  caveats do
+  def caveats
     <<~EOS
       Run `pr-manager daemon install` to start the background daemon.
       macOS notifications: pr-manager-notify.app sits beside the binary in the keg
