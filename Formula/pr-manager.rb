@@ -1,8 +1,12 @@
 class PrManager < Formula
   desc "Personal PR tracker TUI/CLI with hooks, schedules and a daemon"
   homepage "https://ashwinbande.github.io/pr-manager/"
-  version "1.0.1"
   license "GPL-2.0-only"
+
+  livecheck do
+    url :stable
+    strategy :github_latest
+  end
 
   on_macos do
     on_arm do
@@ -24,11 +28,6 @@ class PrManager < Formula
       url "https://github.com/ashwinbande/pr-manager/releases/download/v1.0.1/pr-manager-v1.0.1-linux-amd64.tar.gz"
       sha256 "00cdfb33c55542e993097743eb0cfc3731e8c112597b605608c6fc82eda7d963"
     end
-  end
-
-  livecheck do
-    url :stable
-    strategy :github_latest
   end
 
   def install
