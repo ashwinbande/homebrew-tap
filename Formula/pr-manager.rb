@@ -33,7 +33,13 @@ class PrManager < Formula
   def install
     install_files = proc do
       bin.install "pr-manager", "pr-manager-daemon"
-      bin.install "pr-manager-notify.app" if OS.mac?
+      if OS.mac?
+        # Bundle at keg root, symlinked into bin/ beside the binaries
+        # (the notify lookup is relative to the resolved executable).
+        # A real directory in bin/ fails brew audit (non-executable).
+        prefix.install "pr-manager-notify.app"
+        (bin/"pr-manager-notify.app").make_symlink(prefix/"pr-manager-notify.app")
+      end
     end
     if File.executable?("pr-manager")
       # Homebrew already cd'ed into the extracted tarball directory.
@@ -49,9 +55,6 @@ class PrManager < Formula
   def caveats
     <<~EOS
       Run `pr-manager daemon install` to start the background daemon.
-      macOS notifications: pr-manager-notify.app sits beside the binary in the keg
-      (#{opt_bin}). If notifications show the generic osascript icon instead, link it:
-        ln -s #{opt_bin}/pr-manager-notify.app #{HOMEBREW_PREFIX}/bin/
       Allow notifications for pr-manager on first run
       (System Settings > Notifications).
     EOS
