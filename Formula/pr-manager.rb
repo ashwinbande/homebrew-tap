@@ -31,7 +31,7 @@ class PrManager < Formula
   end
 
   def install
-    Dir.chdir(Dir["pr-manager-*"].first) do
+    Dir.chdir(Dir["pr-manager-*"].select { |p| File.directory?(p) }.first) do
       bin.install "pr-manager", "pr-manager-daemon"
       bin.install "pr-manager-notify.app" if OS.mac?
     end
